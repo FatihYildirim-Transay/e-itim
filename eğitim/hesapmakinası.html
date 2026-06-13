@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+    <head> 
+        <title>AHMET PRRRROOOO MAGNUUM</title>
+        <style>
+            .hesapmakinasi {
+            border: 3px solid rgb(0, 0, 0);
+            width: 100px;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 5px 5px 10px gray;
+            }
+            #ekran {
+                width: 100%;
+                height: 50px;
+                text-align: right;
+                margin-bottom: 10px;
+                border-radius: 5px;
+            }
+            .butonlar {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 5 px;
+            }
+            button:hover {
+                background-color: lightgray;
+            }
+            .islem
+                {
+                    background-color: orange;
+                    color: white;
+                }
+        </style>   
+        <body>
+        <div class="hesapmakinasi">
+            <input type=""text" id="ekran" />
+            <div class="butonlar">
+                <button class="islem" onclick="ekranitemizle()">C</button>
+                <button class="islem" onclick="tusabas('/')" >/ </button>
+                <button class="islem" onclick="tusabas('*')">x </button>
+                <button class="islem" onclick="tusabas('-')">- </button>
+                <!-- sayilar -->
+                <button onclick="tusabas('7')">7 </button> 
+                <button onclick="tusabas('8')">8 </button> 
+                <button onclick="tusabas('9')">9 </button> 
+                <button class="islem" onclick="tusabas('+')">+ </button>
+
+                <button onclick="tusabas('4')">4 </button>
+                <button onclick="tusabas('5')">5 </button>
+                <button onclick="tusabas('6')">6 </button>
+
+                <button class="islem" onclick="hesapla()">=</button>
+
+                <button onclick="tusabas('1')">1 </button>
+                <button onclick="tusabas('2')">2 </button>
+                <button onclick="tusabas('3')">3 </button>
+                
+                <button onclick="tusabas('0')">0 </button>
+
+                <script>
+                let ekran = document.getElementById("ekran");
+
+                function tusabas(deger) {ekran.value = ekran.value + deger;}
+                function ekranitemizle() {ekran.value = "";}
+                function hesapla() {
+                    try {let sonuc = eval(ekran.value);
+                        ekran.value = sonuc;
+                    }
+                    catch(hata) {ekran.value = "Hata";}
+                }
+                </script>
+            </div>       
+        </div>
+     </body>
+</html>
